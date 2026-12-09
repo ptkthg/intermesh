@@ -1,6 +1,6 @@
 # Operação e módulos de colaboração
 
-Os comandos e instaladores do README continuam válidos. Execute `node cli.mjs doctor config.example.json` para inspecionar candidatos locais. Nada é habilitado apenas por estar instalado. O teste local encontrou Claude, Codex e launcher Cursor; Qwen, Gemini, Kimi e Ollama não foram encontrados. Instalação de Cursor não demonstra existência de uma API de agente headless.
+Os comandos e instaladores do README continuam válidos. Execute `node cli.mjs doctor config.example.json` para inspecionar candidatos locais. Nada é habilitado apenas por estar instalado. O teste local encontrou Claude, Codex e launcher Cursor; O `doctor` lista o que existe no PATH de cada máquina; na do mantenedor, Qwen, Gemini, Kimi e Ollama estão instalados, mas só Claude e Codex têm chamada real verificada. Instalação de Cursor não demonstra existência de uma API de agente headless.
 
 ## Conectores
 
@@ -41,4 +41,4 @@ Retentativas usam backoff de até 60 segundos e dead-letter após oito tentativa
 
 `npm test`: integração HTTP entre pares, autenticação/autorização, outbox, CAS de memória, negociação exclusiva, processo MCP stdio, stdin de CLI sem shell, recuperação SQLite em disco, Git real com worktree/commit/conflito e dispatch paralelo de revisão. Echo é fixture de transporte; não representa IA real. Nenhum fornecedor externo foi chamado durante os testes.
 
-CI multiplataforma executa esses testes em Windows, Linux e macOS quando o workflow for publicado. Os testes foram executados localmente somente em Windows; instaladores em outros SOs ainda dependem da CI.
+O workflow `ci.yml` executa esses testes em Windows, Linux e macOS a cada envio. Os testes foram executados localmente somente em Windows; instaladores em outros SOs ainda dependem da CI.

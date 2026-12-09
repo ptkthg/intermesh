@@ -7,7 +7,7 @@
 ## Metodologia
 
 1. Leitura linha a linha de todos os módulos (`core`, `collaboration`, `ownership`, `access`, `transport`, `container`, `autonomy`, `decisions`, `workflow`, `cli`, `discovery`, `git`, `connectors/*`).
-2. Verificação por execução: suíte de 34 testes (incluindo regressões de segurança dedicadas) + harness P2P dois-OS com mTLS (`poc/two-host/`) + carga (`npm run load`).
+2. Verificação por execução: suíte de mais de 80 testes (número vigente em `evidence/gate-regression.json`; inclui regressões de segurança dedicadas) + harness P2P dois-OS com mTLS (`poc/two-host/`) + carga (`npm run load`).
 3. Cadeia de suprimentos: `package.json` sem dependências — superfície externa é apenas o runtime Node (v24.19.0) e, para o harness, OpenSSH/OpenSSL do sistema. `npm audit`: não aplicável (zero deps).
 
 ## Controles verificados (com evidência de teste)
@@ -21,10 +21,10 @@
 | Transporte remoto | Host não-loopback exige TLS; mTLS com `requestCert`+`rejectUnauthorized`; TLS mínimo 1.2; peering exige CA+cert+key; `publicUrl` validado contra o esquema ativo | `test/tls.test.mjs` |
 | Limites de corpo | Requisição: 64 KiB (handler, ambos transportes). Resposta cliente: 1 MiB (`readJsonLimited`, mTLS e HTTP comum — HTTP comum corrigido nesta passagem) | `test/transport.test.mjs`, `test/core.test.mjs` |
 | Injeção SQL | 100% prepared statements em todos os módulos; nenhum concatenamento de SQL com entrada | leitura de código |
-| Rate limiting | Por principal autenticado (janela deslizante), antes do parse de corpo em POST | `test/access.test.mjs` |
+| Rate limiting | Por principal autenticado (janela fixa), antes do parse de corpo em POST | `test/access.test.mjs` |
 | Admissão | Quota de fila e pausa persistida; replay idempotente reconhecido antes da quota; transições transacionais | `test/hardening.test.mjs`, `test/recovery.test.mjs` |
 | Kill switch | `POST /admin/kill` mata processos controlados (árvore inteira no Windows; limitação POSIX documentada) e bloqueia novas admissões | `test/hardening.test.mjs` |
-| Isolamento de adapters | CLI: comando vem apenas de config confiável (nunca do payload da tarefa). Módulo: exige contêiner + política declarativa validada; recusa módulo fora de contêiner | `test/core.test.mjs`, `test/container.test.mjs` |
+| Isolamento de adapters | CLI: comando vem apenas de config confiável (nunca do payload da tarefa). Módulo: com `requireIsolation:true` o hub recusa `module` e `cli`; sem essa opção o módulo roda no processo do hub (confiança total). O backend de contêiner existe, mas ainda não tem teste de execução real (previsto no marco M1) | `test/core.test.mjs`, `test/operations.test.mjs` |
 | Propriedade de banco | Owner lock exclusivo via `O_EXCL`; recuperação de lock stale é manual e conservadora (sem roubo automático de lock) | `test/recovery.test.mjs` |
 | Agent card | Esquema anunciado segue o transporte real (https com TLS); endereço anunciado = autoridade usada pelo cliente (`Host`), nunca wildcard `0.0.0.0` — corrigido nesta passagem via harness P2P | `test/hardening.test.mjs`, evidence two-host |
 

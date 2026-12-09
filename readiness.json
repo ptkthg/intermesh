@@ -2,15 +2,65 @@
   "status": "blocked",
   "note": "Os registros de execução citados nas evidências abaixo (poc/runs e poc/two-host) são locais e NÃO foram publicados neste repositório. Servem só como histórico; nenhum gate depende deles estarem presentes.",
   "gates": {
-    "regression": {"status":"local-pass","evidence":"34/34 tests passed on Node 24.19.0 Windows (2026-12-06, post-continuation code, re-run after rotation/revocation and agent-card Host fixes) and green on ubuntu/windows/macos via GitHub Actions run 47699708063"},
-    "autonomy": {"status":"partial","evidence":"3 consecutive intervention-free cycles on identical harness version 2026-12-06T20:31Z/20:34Z/20:36Z (poc/runs/*): real Claude plan+validate, Codex implement+fix, Qwen independent review; injected threshold defect detected by review, fixed, strict machine-checked VERDICT: PASS in all three; per-cycle real git commits; restart recovered shared context. Earlier same-day attempts blocked by real provider/infra limits (Codex quota, qwen zero-tool-budget exit 55, validator format noncompliance, peer 429 under 500ms polling) and drove harness fixes (strict verdict gate + prepend override + one auto-retry per stage + raised PoC rate limit) disclosed here; no human intervention during the three green cycles. Still missing: spec/acceptance criteria for a real production use case, not just the shipping fixture"},
-    "distributed-network": {"status":"partial","evidence":"two-OS run 2026-12-06 (Windows <-> Kali WSL2, poc/two-host/evidence-2026-12-06T19-54-53-038Z.json): mTLS Windows->Kali direct over real IP (health, agent card, task executed on Linux, outbox exactly-once); crash/partition recovery with documented manual stale-lock step and exactly-once redelivery after reconnect PASS; Kali->Windows leg blocked by Windows Firewall (machine config forbidden), proven only at transport level via ephemeral ssh -R tunnel; still two OS instances on ONE physical machine, not two machines; no public endpoints"},
-    "sandbox": {"status":"blocked","reason":"Docker Desktop cannot start on this host (retried 2026-12-06 via D:\\Docker\\Desktop launcher; daemon still down); hostile-container isolation unverified in a real runtime"},
-    "iam": {"status":"partial","evidence":"context scope, operation permissions, principal rate limit and mTLS tested locally; config validated before startup; persistent credential revocation (/admin/revoke, /admin/reinstate) and live env-based rotation implemented and tested 2026-12-06; no enterprise IdP integration"},
-    "persistence": {"status":"partial","evidence":"exclusive owner, transaction updates, backup/restore, memory versions; admission, claim, memory, message, outbox and proposal transitions now atomic in single transactions; crash lock recovery is manual; atomicity changes covered by the 33/33 suite executed 2026-12-06"},
-    "providers": {"status":"partial","evidence":"prior real Claude/Codex/Qwen PoC; Gemini/DeepSeek/Kimi/local inference unverified"},
-    "load": {"status":"local-pass","evidence":"evidence/load.json regenerated 2026-12-06T16:36:43Z on post-continuation code: 1000 echo tasks / 16 clients, 1000 unique, 1000 completed, zero loss/duplication, wall 3.94s, admission p95 ~83ms (up from ~52ms pre-change, consistent with the documented in-transaction COUNT cost), RSS ~127.5MB; echo fixture, in-memory SQLite, not inference"},
-    "platforms": {"status":"partial","evidence":"GitHub Actions run 47699708063 (push 725e630, 2026-12-06): 34-test suite green on ubuntu-latest, windows-latest and macos-latest with Node 24; installers (install.sh/install.ps1) on non-Windows OS still untested"},
-    "security-review": {"status":"blocked","reason":"No independent penetration test or external audit; documented self-audit (SECURITY-SELF-AUDIT.md, 2026-12-06) does not substitute — same-lineage authorship, conflict declared"}
+    "regression": {
+      "status": "pending-ci-evidence",
+      "evidenceFile": "evidence/gate-regression.json",
+      "requires": {
+        "ci": true,
+        "platform": [
+          "linux"
+        ],
+        "maxAgeDays": 45,
+        "allowSkipped": false,
+        "minTests": 80
+      },
+      "criteria": "Suíte completa (node --test) verde em runner Linux hospedado do CI, na main, com evidência gerada por scripts/readiness.mjs."
+    },
+    "autonomy": {
+      "status": "partial",
+      "evidence": "3 consecutive intervention-free cycles on identical harness version 2026-12-06T20:31Z/20:34Z/20:36Z (poc/runs/*): real Claude plan+validate, Codex implement+fix, Qwen independent review; injected threshold defect detected by review, fixed, strict machine-checked VERDICT: PASS in all three; per-cycle real git commits; restart recovered shared context. Earlier same-day attempts blocked by real provider/infra limits (Codex quota, qwen zero-tool-budget exit 55, validator format noncompliance, peer 429 under 500ms polling) and drove harness fixes (strict verdict gate + prepend override + one auto-retry per stage + raised PoC rate limit) disclosed here; no human intervention during the three green cycles. Still missing: spec/acceptance criteria for a real production use case, not just the shipping fixture"
+    },
+    "distributed-network": {
+      "status": "partial",
+      "evidence": "two-OS run 2026-12-06 (Windows <-> Kali WSL2, poc/two-host/evidence-2026-12-06T19-54-53-038Z.json): mTLS Windows->Kali direct over real IP (health, agent card, task executed on Linux, outbox exactly-once); crash/partition recovery with documented manual stale-lock step and exactly-once redelivery after reconnect PASS; Kali->Windows leg blocked by Windows Firewall (machine config forbidden), proven only at transport level via ephemeral ssh -R tunnel; still two OS instances on ONE physical machine, not two machines; no public endpoints"
+    },
+    "sandbox": {
+      "status": "blocked",
+      "reason": "Docker Desktop cannot start on this host (retried 2026-12-06 via D:\\Docker\\Desktop launcher; daemon still down); hostile-container isolation unverified in a real runtime"
+    },
+    "iam": {
+      "status": "partial",
+      "evidence": "context scope, operation permissions, principal rate limit and mTLS tested locally; config validated before startup; persistent credential revocation (/admin/revoke, /admin/reinstate) and live env-based rotation implemented and tested 2026-12-06; no enterprise IdP integration"
+    },
+    "persistence": {
+      "status": "partial",
+      "evidence": "exclusive owner, transaction updates, backup/restore, memory versions; admission, claim, memory, message, outbox and proposal transitions now atomic in single transactions; crash lock recovery is manual; atomicity changes covered by the 33/33 suite executed 2026-12-06"
+    },
+    "providers": {
+      "status": "partial",
+      "evidence": "prior real Claude/Codex/Qwen PoC; Gemini/DeepSeek/Kimi/local inference unverified"
+    },
+    "load": {
+      "status": "pending-ci-evidence",
+      "evidenceFile": "evidence/gate-load.json",
+      "requires": {
+        "ci": true,
+        "platform": [
+          "linux"
+        ],
+        "maxAgeDays": 45,
+        "allowSkipped": false,
+        "minTests": 1000
+      },
+      "criteria": "1000 tarefas echo / 16 clientes sem perda nem duplicação, no CI. Adaptador echo: não mede inferência de modelo."
+    },
+    "platforms": {
+      "status": "partial",
+      "evidence": "GitHub Actions run 47699708063 (push 725e630, 2026-12-06): 34-test suite green on ubuntu-latest, windows-latest and macos-latest with Node 24; installers (install.sh/install.ps1) on non-Windows OS still untested"
+    },
+    "security-review": {
+      "status": "blocked",
+      "reason": "No independent penetration test or external audit; documented self-audit (SECURITY-SELF-AUDIT.md, 2026-12-06) does not substitute — same-lineage authorship, conflict declared"
+    }
   }
 }
