@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T20:44:17.382Z",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "fixture": "echo, not model inference",
+  "tasks": 1000,
+  "clients": 16,
+  "uniqueIds": 1000,
+  "completed": 1000,
+  "wallMs": 3829.6293,
+  "admissionP95Ms": 33.17669999999998,
+  "rssBytes": 117927936
+}

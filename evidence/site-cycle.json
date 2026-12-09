@@ -1,0 +1,60 @@
+{
+  "workflow": "site-site3",
+  "finalStage": "completed",
+  "corrections": 0,
+  "agents": {
+    "plan": "claude",
+    "implement": "codex",
+    "review": "claude",
+    "validate": "tests (site-check.mjs)"
+  },
+  "stages": [
+    {
+      "revision": 0,
+      "stage": "plan"
+    },
+    {
+      "revision": 1,
+      "stage": "implement"
+    },
+    {
+      "revision": 2,
+      "stage": "review"
+    },
+    {
+      "revision": 3,
+      "stage": "validate"
+    }
+  ],
+  "steps": [
+    {
+      "stage": "plan",
+      "taskId": "423a12ab-7c5e-4f25-8b8b-7c0d18d5cd4f",
+      "adapter": "claude"
+    },
+    {
+      "stage": "implement",
+      "taskId": "8a42320c-a904-4bec-8c01-6a97c8c33308",
+      "adapter": "codex"
+    },
+    {
+      "stage": "review",
+      "taskId": "c666b8b1-01dc-4563-8029-9b6a6f47c29d",
+      "adapter": "claude"
+    },
+    {
+      "stage": "validate",
+      "taskId": "b09a77f3-aed2-42aa-86f5-56a2420ed1c9",
+      "passed": true,
+      "siteSha256": "b7c1aa761e0e696934e8e224225ab2faffd878633e97a497e112ff2294143e8c"
+    }
+  ],
+  "cycleSiteSha256": "b7c1aa761e0e696934e8e224225ab2faffd878633e97a497e112ff2294143e8c",
+  "manualAdjustment": {
+    "by": "claude",
+    "after": "validate",
+    "note": "Seções \"Conectar por MCP\" e \"Como este site foi feito\" e dois itens de menu acrescentados à mão depois do ciclo; gate site-check reexecutado e aprovado. Depois, ao abrir o site no navegador, a diretiva frame-ancestors foi removida da CSP (o navegador a ignora em <meta>; só vale como cabeçalho HTTP).",
+    "finalSiteSha256": "204779839d65793ee9799d0d7be8b77e8c7b9d1acec75faec9ef7110581eb9b5"
+  },
+  "generatedAt": "2026-12-09T13:19:43.892Z"
+}

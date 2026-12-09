@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-09T12:25:03.647Z",
+  "findings": {
+    "capabilityAdvertised": {
+      "fixed": true
+    },
+    "hostHeaderIgnored": {
+      "fixed": true
+    },
+    "negotiationReplayIdempotent": {
+      "fixed": true
+    },
+    "workflowIdentityConflictRejected": {
+      "fixed": true
+    },
+    "killResumeExecutes": {
+      "fixed": true
+    },
+    "paginationRecoversAll": {
+      "fixed": true
+    },
+    "directoryRejectedAsExecutable": {
+      "fixed": true
+    }
+  }
+}
