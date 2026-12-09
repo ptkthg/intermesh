@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+test('Git worktree commits preserve source; conflicting merge stays inspectable',async()=>{
+ const module=await import('../git.mjs').catch(()=>({}));assert.equal(typeof module.GitWorkspace,'function');
+ const root=await mkdtemp(join(tmpdir(),'intermesh-git-')),repo=join(root,'repo');await mkdir(repo);
+ const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim();
+ git('init','-b','main');git('config','user.name','Intermesh Test');git('config','user.email','test@example.invalid');
+ await writeFile(join(repo,'file.txt'),'base\n');git('add','.');git('commit','-m','base');
+ const manager=new module.GitWorkspace({repo,root:join(root,'trees'),allowWrite:true});
+ const tree=await manager.create('change');await writeFile(join(tree,'file.txt'),'branch\n');await manager.commit('change','change',['file.txt']);
+ assert.equal(git('show','HEAD:file.txt'),'base');
+ await writeFile(join(repo,'file.txt'),'main\n');git('commit','-am','main change');
+ const result=await manager.merge('change','main');assert.equal(result.clean,false);assert.deepEqual(result.conflicts,['file.txt']);
+ await assert.rejects(manager.create('../escape'));
+ await assert.rejects(new module.GitWorkspace({repo,root:join(root,'other')}).create('denied'),/denied/);
+});
+test('Git commit can record deletion of tracked files but rejects untracked, escaping and flag-like paths',async()=>{
+ const {GitWorkspace}=await import('../git.mjs');
+ const root=await mkdtemp(join(tmpdir(),'intermesh-git-del-')),repo=join(root,'repo');await mkdir(repo);
+ const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim();
+ git('init','-b','main');git('config','user.name','Intermesh Test');git('config','user.email','test@example.invalid');
+ await mkdir(join(repo,'dir'));await writeFile(join(repo,'dir','gone.txt'),'x\n');await writeFile(join(repo,'keep.txt'),'k\n');git('add','.');git('commit','-m','base');
+ const manager=new GitWorkspace({repo,root:join(root,'trees'),allowWrite:true});
+ const tree=await manager.create('del');
+ const {rm}=await import('node:fs/promises');await rm(join(tree,'dir'),{recursive:true});
+ await manager.commit('del','remove dir',['dir/gone.txt']);
+ git('cat-file','-e','main:dir/gone.txt');assert.throws(()=>git('cat-file','-e','intermesh/del:dir/gone.txt'));
+ await assert.rejects(manager.commit('del','x',['never-tracked.txt']));
+ await assert.rejects(manager.commit('del','x',['../outside.txt']));
+ await assert.rejects(manager.commit('del','x',['--all']));
+ await assert.rejects(manager.commit('del','x',[join(root,'abs.txt')]));
+});
