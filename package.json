@@ -1,0 +1,45 @@
+{
+  "name": "intermesh",
+  "version": "0.1.0-alpha",
+  "description": "Experimental vendor-independent peer task service with CLI and MCP",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "intermesh": "./cli.mjs"
+  },
+  "files": [
+    "/*.mjs",
+    "!load.mjs",
+    "!release-check.mjs",
+    "connectors/http.mjs",
+    "connectors/examples.json",
+    "config.example.json",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
+    "install.sh",
+    "install.ps1",
+    "OPERATIONS.md",
+    "CONSTRAINTS.md",
+    "PRODUCTION-RUNBOOK.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node cli.mjs serve",
+    "check": "node scripts/check.mjs",
+    "load": "node load.mjs",
+    "release:check": "node release-check.mjs",
+    "package:smoke": "node scripts/package-smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ptkthg/intermesh.git"
+  }
+}

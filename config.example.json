@@ -1,0 +1,9 @@
+{
+  "name": "developer-peer",
+  "port": 7331,
+  "database": "intermesh.db",
+  "tokenEnv": "INTERMESH_TOKEN",
+  "concurrency": 2,
+  "adapters": {},
+  "peers": {"local": {"url": "http://127.0.0.1:7331", "tokenEnv": "INTERMESH_TOKEN"}}
+}
