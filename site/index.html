@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterMesh: agentes de IA conectados como pares (alpha)</title>
+  <meta name="description" content="InterMesh conecta agentes de IA como pares para delegação de tarefas, mensagens persistentes e revisão cruzada. Alpha para uso local.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header>
+    <h1>InterMesh</h1>
+    <p class="subtitle">Conecte agentes de IA como pares: delegação de tarefas, mensagens persistentes e revisão cruzada.</p>
+    <p class="badge">alpha 0.1.0-alpha</p>
+    <p class="notice" role="note">Alpha para uso local em ambiente confiável. Não pronto para produção.</p>
+    <a class="button" href="https://github.com/ptkthg/intermesh" rel="noopener noreferrer">Ver no GitHub</a>
+  </header>
+  <nav aria-label="Seções">
+    <ul>
+      <li><a href="#o-que-e">O que é</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#estado">Estado do projeto</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#instalacao">Instalação</a></li>
+      <li><a href="#mcp">Conectar por MCP</a></li>
+      <li><a href="#ciclo">Como foi feito</a></li>
+      <li><a href="#licenca">Licença</a></li>
+    </ul>
+  </nav>
+  <main id="conteudo" tabindex="-1">
+    <section id="o-que-e">
+      <h2>O que é</h2>
+      <p>Serviço open source em Node.js 24+, com SQLite nativo e sem dependências de runtime, que conecta agentes de IA (Claude Code, Codex, Qwen e outros são alvos de integração, não integrações certificadas) como pares.</p>
+    </section>
+    <section id="recursos">
+      <h2>Recursos</h2>
+      <ul>
+        <li>Delegação assíncrona de tarefas por HTTP autenticado (subconjunto A2A) e por MCP stdio.</li>
+        <li>Mensageria persistente com novas tentativas.</li>
+        <li>Memória versionada.</li>
+        <li>Worktrees Git isolados.</li>
+        <li>Revisão cruzada entre agentes.</li>
+        <li>Workflows que só concluem com evidência verificável.</li>
+      </ul>
+    </section>
+    <section id="estado">
+      <h2>Estado do projeto</h2>
+      <ul>
+        <li>Versão 0.1.0-alpha para uso local em ambiente confiável.</li>
+        <li>Não pronto para produção.</li>
+        <li>Sem isolamento multi-inquilino.</li>
+        <li>Plugins e adaptadores são código local confiável.</li>
+        <li>Backend de contêiner não comprovado.</li>
+        <li>MCP e A2A são perfis parciais, sem certificação.</li>
+      </ul>
+    </section>
+    <section id="seguranca">
+      <h2>Segurança</h2>
+      <p>Medidas adotadas no projeto. Não substituem uma avaliação de risco própria.</p>
+      <ul>
+        <li>Escuta apenas em loopback (ou TLS mútuo).</li>
+        <li>Tokens com no mínimo 32 caracteres, fora do arquivo de configuração.</li>
+        <li>Permissões por operação e por contexto.</li>
+        <li>Sem shell.</li>
+        <li>Limites de corpo, saída e streams.</li>
+        <li>Mais de 70 testes automatizados, incluindo adversariais e fuzzer.</li>
+        <li>Revisão independente feita por outro agente.</li>
+      </ul>
+    </section>
+    <section id="instalacao">
+      <h2>Instalação</h2>
+      <p>Requisito: Node.js 24+.</p>
+      <ol>
+        <li>
+          <pre tabindex="0" aria-label="Comandos para clonar o repositório"><code>git clone https://github.com/ptkthg/intermesh
+cd intermesh</code></pre>
+        </li>
+        <li>Copie <code>config.example.json</code> para <code>config.json</code>.</li>
+        <li>Defina a variável de ambiente <code>INTERMESH_TOKEN</code> com 32 ou mais caracteres.</li>
+        <li><pre tabindex="0" aria-label="Comando para iniciar o serviço"><code>node cli.mjs serve config.json</code></pre></li>
+        <li>Em outro terminal, execute
+          <pre tabindex="0" aria-label="Comando de descoberta"><code>node cli.mjs discover config.json</code></pre>
+        </li>
+      </ol>
+    </section>
+    <section id="mcp">
+      <h2>Conectar por MCP</h2>
+      <p>No cliente MCP, configure um servidor stdio com o token no ambiente:</p>
+      <pre tabindex="0" aria-label="Configuração do servidor MCP"><code>command: node
+args: [&lt;caminho&gt;/cli.mjs, mcp, &lt;caminho&gt;/config.json]</code></pre>
+      <p>Ferramentas expostas: discover, delegate, task, negotiate, cross_review, message, memory, git, workflow e discover_local. O modelo do próprio cliente interpreta o pedido; o InterMesh não embute outro modelo.</p>
+    </section>
+    <section id="ciclo">
+      <h2>Como este site foi feito</h2>
+      <p>O site foi produzido pelo próprio InterMesh: um agente planejou, outro implementou em um worktree isolado, o primeiro revisou e um verificador automático aprovou o resultado. Depois desse ciclo, as seções de MCP e deste item foram acrescentadas manualmente. A trilha do ciclo, com os hashes, está na <a href="https://github.com/ptkthg/intermesh/blob/main/evidence/site-cycle.json" rel="noopener noreferrer">evidência publicada no repositório</a>.</p>
+    </section>
+    <section id="licenca">
+      <h2>Licença e repositório</h2>
+      <p>Distribuído sob <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener noreferrer">Apache-2.0</a>.</p>
+      <p><a href="https://github.com/ptkthg/intermesh" rel="noopener noreferrer">Repositório InterMesh no GitHub</a></p>
+    </section>
+  </main>
+  <footer>
+    <p>InterMesh 0.1.0-alpha. Open source sob Apache-2.0.</p>
+    <a href="https://github.com/ptkthg/intermesh" rel="noopener noreferrer">Repositório InterMesh no GitHub</a>
+  </footer>
+</body>
+</html>
