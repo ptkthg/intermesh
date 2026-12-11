@@ -13,7 +13,7 @@ const ALLOWED=[
  /^scripts\/[A-Za-z0-9._-]+\.mjs$/,
  /^test\/[A-Za-z0-9._-]+\.mjs$/,
  /^site\/(index\.html|style\.css)$/,
- /^evidence\/(load|package-smoke|qa-audit|site-cycle)\.json$/,
+ /^evidence\/(load|package-smoke|qa-audit|site-cycle|gate-[a-z-]+)\.json$/,
  /^(package\.json|config\.example\.json|readiness\.json|install\.sh|install\.ps1|\.gitignore|\.gitattributes)$/,
  /^(README|AUDIT|SECURITY|SECURITY-SELF-AUDIT|CONTRIBUTING|CHANGELOG|OPERATIONS|CONSTRAINTS|PRODUCTION-RUNBOOK)\.md$/,
  /^(LICENSE|NOTICE)$/

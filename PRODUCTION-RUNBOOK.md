@@ -1,10 +1,10 @@
 # Operação da versão 0.2
 
-**Liberação bloqueada.** `npm run release:check` deve falhar nesta versão. Os critérios em CONSTRAINTS.md e o inventário readiness.json não autorizam afirmar prontidão com testes locais apenas.
+**Liberação bloqueada.** `npm run release:check` deve falhar nesta versão. Os critérios em CONSTRAINTS.md e o inventário readiness.json não autorizam afirmar prontidão com testes locais apenas. Desde o M0, o `release-check` recalcula cada gate a partir de evidência com proveniência (`evidence/gate-*.json`, gerada por `scripts/readiness.mjs`); o campo `status` escrito à mão não aprova nada.
 
 ## Executar verificações
 
-- `npm test`: 26 testes passaram na execução de 2026-12-06 (Node 24.19.0, Windows). A continuação Qwen adicionou 7 testes de regressão (validação de configuração antes do owner lock, replay idempotente sob pausa/quota, esquema do Agent Card, limite de resposta HTTP, kill switch, workflow via HTTP) e **não conseguiu executá-los na própria sessão** (harness em safe-mode sem ferramenta de shell); a suíte estendida precisa ser reexecutada antes de qualquer alegação de verde.
+- `npm test`: a suíte tem hoje mais de 80 testes; o número vigente, o commit e o run do CI ficam em `evidence/gate-regression.json` (a execução de 2026-12-06 em Windows, com 26 testes, é histórica). A continuação Qwen adicionou 7 testes de regressão (validação de configuração antes do owner lock, replay idempotente sob pausa/quota, esquema do Agent Card, limite de resposta HTTP, kill switch, workflow via HTTP) e **não conseguiu executá-los na própria sessão** (harness em safe-mode sem ferramenta de shell); a suíte estendida precisa ser reexecutada antes de qualquer alegação de verde.
 - `npm run load`: 1000 tarefas echo / 16 clientes; resultado em evidence/load.json. O banco desse benchmark é em memória.
 - `npm run release:check`: enumera requisitos ainda não aprovados e retorna código 1.
 - Teste TLS exige OpenSSL; no Windows usa a distribuição do Git em `C:/Program Files/Git/usr/bin/openssl.exe`. Gere certificados só para testes; não reutilize essa identidade única de teste em produção.
